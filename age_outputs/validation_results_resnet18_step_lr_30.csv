@@ -1,0 +1,2 @@
+run,best_val_rmse,train_mae_last_epoch,training_seconds,trainable_parameters,epochs,checkpoint
+resnet18_step_lr_30,6.17,5.101,140.6,11177025,50,age_outputs\resnet18_step_lr_30.pt
