@@ -1,0 +1,6 @@
+run,best_val_rmse,train_mae_last_epoch,training_seconds,trainable_parameters,epochs,checkpoint,fold,last10_avg_val_rmse
+resnet18_5kfold_fold1,5.312,5.011,175.1,11177025,50,age_outputs\resnet18_5kfold_fold1.pt,1,5.772
+resnet18_5kfold_fold2,6.51,3.969,165.2,11177025,50,age_outputs\resnet18_5kfold_fold2.pt,2,7.132
+resnet18_5kfold_fold3,5.543,5.074,165.1,11177025,50,age_outputs\resnet18_5kfold_fold3.pt,3,6.33
+resnet18_5kfold_fold4,5.435,3.987,164.5,11177025,50,age_outputs\resnet18_5kfold_fold4.pt,4,5.807
+resnet18_5kfold_fold5,5.81,2.744,176.6,11177025,50,age_outputs\resnet18_5kfold_fold5.pt,5,6.163
