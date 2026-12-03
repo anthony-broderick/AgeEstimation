@@ -1,0 +1,2 @@
+run,best_val_rmse,train_mae_last_epoch,training_seconds,trainable_parameters,epochs,checkpoint
+cnn_transfer_mse,5.471,4.299,143.2,11177025,50,age_outputs\cnn_transfer_mse.pt

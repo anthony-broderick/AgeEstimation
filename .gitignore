@@ -1,0 +1,6 @@
+# Model checkpoints: large and regenerable
+*.pt
+
+# Credentials and Kaggle data
+kaggle.json
+.ipynb_checkpoints/
