@@ -1,0 +1,2 @@
+run,best_val_rmse,train_mae_last_epoch,training_seconds,trainable_parameters,epochs,checkpoint
+cnn_transfer_resnet50,6.127,3.162,171.5,23510081,50,age_outputs\cnn_transfer_resnet50.pt
