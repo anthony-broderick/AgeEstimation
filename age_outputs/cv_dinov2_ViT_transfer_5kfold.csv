@@ -1,0 +1,6 @@
+run,best_val_rmse,train_mae_last_epoch,training_seconds,trainable_parameters,epochs,checkpoint,fold,last10_avg_val_rmse
+dinov2_ViT_transfer_5kfold_fold1,5.732,2.952,184.3,21629185,50,age_outputs\dinov2_ViT_transfer_5kfold_fold1.pt,1,6.009
+dinov2_ViT_transfer_5kfold_fold2,6.596,3.019,185.0,21629185,50,age_outputs\dinov2_ViT_transfer_5kfold_fold2.pt,2,7.083
+dinov2_ViT_transfer_5kfold_fold3,6.981,3.037,186.0,21629185,50,age_outputs\dinov2_ViT_transfer_5kfold_fold3.pt,3,7.531
+dinov2_ViT_transfer_5kfold_fold4,7.193,4.065,184.2,21629185,50,age_outputs\dinov2_ViT_transfer_5kfold_fold4.pt,4,7.708
+dinov2_ViT_transfer_5kfold_fold5,6.31,3.309,186.8,21629185,50,age_outputs\dinov2_ViT_transfer_5kfold_fold5.pt,5,6.709
