@@ -4,3 +4,7 @@
 # Credentials and Kaggle data
 kaggle.json
 .ipynb_checkpoints/
+
+# Test set
+test/
+GenerativePromptAgeEstimation-testset.zip
