@@ -1,13 +1,19 @@
 # Tuning Log
 
+## How to run final solution
+1. Run the notebook from the top to the second to last cell. This will run everything except for building the kaggle submission.
+2. Cell 2 will ask for your kaggle username and api key. This can be found in the legacy key section of your profile in kaggle. I downloaded the json of it and used it to copy and paste the values in when prompted. The .gitignore will keep "kaggle.json" out if named exactly that.
+3. The final cell can be run to build a kaggle submission csv, following the structure of the one mentioned in the competition. 
+
+## Runs
 | Run | Change tested | Best val RMSE | Notes |
 |---|---|---|---|
 | resnet18 | cnn transfer with resnet18 for 50 epochs | 5.47 | Initial run |
 | resnet50 | resnet50 with 23.5M parameters | 6.13 | learned faster early but overfit (train MAE 3.2 vs val 5.2) |
-| resnet18_step_lr_10 | Added adaptive learning rate with step learning | 11.215 | learning too quickly when learning rate dropped |
+| resnet18_step_lr_10 | Added adaptive learning rate with step learning | 11.215 | learning rate dropped too early |
 | resnet18_step_lr_30 | adjusted drop to 30 which is where the resnet18 run reached its best epoch | 6.17 | less noisy in last 20 epochs |
 | resnet18_5kfold | used 5 k-fold cross validation | last ten avg: 6.24 ± 0.55 | folds 1 and 4 looked to still be improving by the final epochs |
-| resnet18_5kfold_augmentationsV1 | augmentation changes: crop 0.9–1.0, jitter 0.1, sat 0.1, hue 0.1, rotation 5 degrees | 6.41 ± 0.81 | slightly worse than 6.24 |
+| resnet18_5kfold_augmentationsV1 | augmentation changes: crop 0.9–1.0, jitter 0.1, sat 0.1, hue 0.1, rotation 5 degrees | 6.41 ± 0.81 | slightly worse than 6.24, reverted to original augmentations |
 | resnet18_5kfold_75epochs | increasing epochs from 50 to 75 | 6.54 ± 0.49 | plateu around 35 epochs, keeping 50 |
 | dinov2_ViT_transfer_5kfold | switching to ViT transfer with dinoV2 | 7.01 ± 0.68 | still seemed to be learning by final epochs |
 | dinov2_ViT_transfer_5kfold_headLR | switched to differential lr (backbone 3e-5, head 1e-4) | 6.20 ± 0.46 | fixed slow start but seems to overfit now around 20-30 epochs |
@@ -16,7 +22,7 @@
 | clip_h14_laion2b_ridge | switched to CLIP ViT-H/14, laion2b + RidgeCV | 5.30 ± 0.36 | new best predictions.  |
 
 
-# Steps
+## Steps I took
 - My first approach was to try cnn transfer with the resnet18 model, which provided a strong initial run. This provided me with a score of 6.32 on my kaggle submission.
 - Then, I tried with resnet50, having worse results. It learned faster but overfit early.
 - Next, I added a stepped learning rate, going back to resnet18. This provided a much worse result as it learned too quickly when the learning rate dropped.
@@ -46,8 +52,11 @@
     ages  60- 80: mean error  +2.76
     ages  80-110: mean error  -3.01
 
-# Helpful Links
+## Final Submission
+Model: OpenCLIP ViT-H/14 (LAION-2B) with frozen features and ridge regression
+RMSE 5.30 ± 0.36
 
+## Helpful Links
 Learning rate methods
 https://lalatenduswain.medium.com/fine-tuning-pre-trained-models-the-right-way-a-step-by-step-guide-to-learning-rate-strategy-b3d9c0307222
 
